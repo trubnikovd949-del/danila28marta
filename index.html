@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, любимая мама!</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffcce0 50%, #ffb3d1 100%);
+            min-height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .click-area {
+            width: 220px;
+            height: 220px;
+            margin: 50px auto;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #c71585);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.5);
+            border: 4px solid #fff;
+        }
+
+        .click-area:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 50px rgba(255, 105, 180, 0.7);
+        }
+
+        .click-area span {
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .peony-container {
+            display: none;
+            margin: 50px auto;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .peony-container:hover {
+            transform: scale(1.03);
+        }
+
+        /* Реалистичный пион через SVG */
+        .peony-svg {
+            width: 300px;
+            height: 300px;
+            filter: drop-shadow(0 10px 20px rgba(199, 21, 133, 0.4));
+            animation: bloom 1.5s ease-out;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .peony-hint {
+            color: #d63384;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 500;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .greeting-card {
+            display: none;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%);
+            border: 3px solid #ff69b4;
+            border-radius: 25px;
+            padding: 45px 35px;
+            margin: 50px auto;
+            box-shadow: 0 25px 70px rgba(255, 105, 180, 0.35);
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .greeting-card h2 {
+            color: #d63384;
+            font-size: 2.1em;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .greeting-card p {
+            color: #8b4d6b;
+            font-size: 1.25em;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .video-container {
+            margin: 50px auto 30px;
+            max-width: 100%;
+        }
+
+        video {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            border: 3px solid #ffb6d9;
+        }
+
+        .video-note {
+            color: #8b4d6b;
+            margin-top: 12px;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .flowers-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2.2em;
+            opacity: 0.25;
+            animation: float 7s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        .signature {
+            margin-top: 35px;
+            font-style: italic;
+            color: #d63384;
+            font-size: 1.4em;
+            border-top: 2px dashed #ffb6d9;
+            padding-top: 25px;
+        }
+
+        .hearts {
+            font-size: 1.7em;
+            margin: 25px 0;
+            letter-spacing: 8px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .click-area { width: 180px; height: 180px; }
+            .peony-svg { width: 240px; height: 240px; }
+            .greeting-card { padding: 30px 20px; }
+            .greeting-card h2 { font-size: 1.7em; }
+            .greeting-card p { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flowers-decoration" id="flowersDecor"></div>
+    
+    <div class="container">
+        <h1>🌸 С 8 Марта, любимая мама! 🌸</h1>
+        
+        <div class="click-area" id="clickArea" onclick="showPeony()">
+            <span>Нажми здесь 💐</span>
+        </div>
+
+        <div class="peony-container" id="peonyContainer" onclick="showCard()">
+            <!-- Реалистичный SVG-пион -->
+            <svg class="peony-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Внешние лепестки -->
+                <g id="outer-petals">
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ffb6c1" opacity="0.9" transform="rotate(0 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff9eb5" opacity="0.85" transform="rotate(45 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff89a8" opacity="0.8" transform="rotate(90 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff749b" opacity="0.85" transform="rotate(135 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff5f8e" opacity="0.9" transform="rotate(180 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff749b" opacity="0.85" transform="rotate(225 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff89a8" opacity="0.8" transform="rotate(270 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="22" ry="35" fill="#ff9eb5" opacity="0.85" transform="rotate(315 100 100)"/>
+                </g>
+                
+                <!-- Средние лепестки -->
+                <g id="middle-petals">
+                    <ellipse cx="100" cy="55" rx="18" ry="28" fill="#ff69b4" opacity="0.95" transform="rotate(30 100 100)"/>
+                    <ellipse cx="100" cy="55" rx="18" ry="28" fill="#ff55a3" opacity="0.9" transform="rotate(90 100 100)"/>
+                    <ellipse cx="100" cy="55" rx="18" ry="28" fill="#ff69b4" opacity="0.95" transform="rotate(150 100 100)"/>
+                    <ellipse cx="100" cy="55" rx="18" ry="28" fill="#ff55a3" opacity="0.9" transform="rotate(210 100 100)"/>
+                    <ellipse cx="100" cy="55" rx="18" ry="28" fill="#ff69b4" opacity="0.95" transform="rotate(270 100 100)"/>
+                    <ellipse cx="100" cy="55" rx="18" ry="28" fill="#ff55a3" opacity="0.9" transform="rotate(330 100 100)"/>
+                </g>
+                
+                <!-- Внутренние лепестки -->
+                <g id="inner-petals">
+                    <ellipse cx="100" cy="70" rx="14" ry="22" fill="#ff1493" opacity="1" transform="rotate(60 100 100)"/>
+                    <ellipse cx="100" cy="70" rx="14" ry="22" fill="#c71585" opacity="0.95" transform="rotate(180 100 100)"/>
+                    <ellipse cx="100" cy="70" rx="14" ry="22" fill="#ff1493" opacity="1" transform="rotate(300 100 100)"/>
+                </g>
+                
+                <!-- Центр цветка -->
+                <circle cx="100" cy="100" r="18" fill="#c71585"/>
+                <circle cx="100" cy="100" r="12" fill="#ff1493"/>
+                <circle cx="100" cy="100" r="6" fill="#ffb6d1"/>
+                
+                <!-- Блики на лепестках для объёма -->
+                <ellipse cx="85" cy="75" rx="8" ry="12" fill="white" opacity="0.15" transform="rotate(-20 85 75)"/>
+                <ellipse cx="115" cy="80" rx="6" ry="10" fill="white" opacity="0.1" transform="rotate(15 115 80)"/>
+            </svg>
+            <p class="peony-hint">✨ Нажми на пион, чтобы увидеть поздравление ✨</p>
+        </div>
+
+        <div class="greeting-card" id="greetingCard">
+            <h2>💐 Дорогая мамочка! 💐</h2>
+            
+            <div class="hearts">❤️ 🌸 💖 🌺 💗</div>
+            
+            <p>В этот волшебный весенний день хочу обнять тебя и сказать самое главное: <strong>спасибо</strong>.</p>
+            
+            <p>За твою бесконечную любовь, которая лечит любые раны. За твоё терпение, которое учит меня быть лучше. За твои глаза, в которых я всегда вижу поддержку.</p>
+            
+            <p>Желаю тебе сиять от счастья, как этот пион! Пусть каждый день дарит тебе радость, вдохновение и маленькие чудеса. Здоровья, тепла и миллионов поводов для улыбки!</p>
+            
+            <p>Ты — мой самый главный цветок в саду жизни 🌷</p>
+            
+            <div class="signature">
+                <p>С безграничной любовью и нежностью,</p>
+                <p>Твой ребёнок 💕🌸</p>
+            </div>
+            
+            <div class="hearts">🌷 🌹 🌻 💐 🌺 🌼</div>
+        </div>
+
+<div class="video-container">
+    <video id="greetingVideo" controls loop muted autoplay playsinline>
+        <source src="Влада.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+    <p class="video-note"></p>
+</div>
+    </div>
+
+    <script>
+        // Декоративные плавающие цветы
+        function createFlowers() {
+            const flowersDecor = document.getElementById('flowersDecor');
+            const flowers = ['🌸', '🌺', '🌹', '🌷', '💐', '🌻', '🌼'];
+            
+            for (let i = 0; i < 25; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.top = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 5 + 's';
+                flower.style.animationDuration = (6 + Math.random() * 4) + 's';
+                flower.style.fontSize = (1 + Math.random() * 2) + 'em';
+                flowersDecor.appendChild(flower);
+            }
+        }
+
+        function showPeony() {
+            document.getElementById('clickArea').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('clickArea').style.display = 'none';
+                document.getElementById('peonyContainer').style.display = 'block';
+            }, 300);
+        }
+
+        function showCard() {
+            document.getElementById('peonyContainer').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('peonyContainer').style.display = 'none';
+                document.getElementById('greetingCard').style.display = 'block';
+                // Прокрутка к открытке
+                document.getElementById('greetingCard').scrollIntoView({behavior: 'smooth'});
+            }, 300);
+        }
+
+        function setupVideo() {
+    const video = document.getElementById('greetingVideo');
+    
+    // Установка скорости 0.5x
+    const setSlowSpeed = () => {
+        if (video.playbackRate !== 0.5) {
+            video.playbackRate = 0.5;
+        }
+    };
+    
+    video.addEventListener('loadedmetadata', setSlowSpeed);
+    video.addEventListener('play', setSlowSpeed);
+    
+    // Явное зацикливание на случай, если атрибут loop не сработает
+    video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        video.play().catch(e => console.log('Автозапуск видео заблокирован:', e));
+    });
+    
+    // Дополнительная проверка скорости
+    setInterval(() => {
+        if (!video.paused && video.playbackRate !== 0.5) {
+            video.playbackRate = 0.5;
+        }
+    }, 500);
+}
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createFlowers();
+            setupVideo();
+        });
+    </script>
+</body>
+</html>
